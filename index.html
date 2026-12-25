@@ -551,19 +551,38 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
     :'<img src="'+esc(w.src)+'" alt="'+esc(w.alt)+'" loading="lazy" decoding="async">';
   return '<figure class="work" style="margin-inline:0"'+(w.spill?' data-spill="'+esc(w.spill)+'"':'')+'><div class="photo" style="--r:'+(w.r||(w.type==='video'?'9/16':'3/4'))+'">'+inner+'</div></figure>';
 }).join(''); });
-/* videos play silently only while on screen */
+/* videos play silently while on screen. Phones are strict about autoplay, so every video is
+   forced muted + inline, and if a phone still blocks it (e.g. Low Power Mode) we retry on the next touch;
+   tapping a video also plays or pauses it. */
 (function(){
-  const vids=document.querySelectorAll('.works video');
+  const vids=[].slice.call(document.querySelectorAll('.works video, .beat-photo video'));
   const still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still||!('IntersectionObserver' in window)){ vids.forEach(function(v){v.controls=true;v.preload='metadata';}); return; }
+  vids.forEach(function(v){
+    v.muted=true; v.defaultMuted=true; v.playsInline=true;
+    v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+    if(v.preload==='none') v.preload='metadata';
+  });
+  const works=vids.filter(function(v){return v.closest('.works');});
+  if(still||!('IntersectionObserver' in window)){ works.forEach(function(v){v.controls=true;}); return; }
+  const visible=new Set(), blocked=new Set();
+  function tryPlay(v){
+    const p=v.play();
+    if(p&&p.then) p.then(function(){blocked.delete(v);}).catch(function(){blocked.add(v);});
+  }
   const io=new IntersectionObserver(function(es){
     es.forEach(function(e){
       const v=e.target;
-      if(e.isIntersecting){ const p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-      else v.pause();
+      if(e.isIntersecting){ visible.add(v); tryPlay(v); }
+      else { visible.delete(v); v.pause(); }
     });
-  },{threshold:.35});
+  },{threshold:.25});
   vids.forEach(function(v){io.observe(v);});
+  function retry(){ visible.forEach(function(v){ if(v.paused) tryPlay(v); }); }
+  ['touchstart','pointerdown','scroll'].forEach(function(ev){ window.addEventListener(ev,function(){ if(blocked.size) retry(); },{passive:true}); });
+  vids.forEach(function(v){
+    v.addEventListener('click',function(){ if(v.paused) tryPlay(v); else v.pause(); });
+  });
+  window.addEventListener('hashchange',function(){ setTimeout(retry,300); });   // videos on a page you just opened
 })();
 
 /* hover a picture on Past works: its main flower spills out of it, like the logo on the cover */
