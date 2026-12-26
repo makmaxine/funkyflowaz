@@ -807,8 +807,10 @@ updateOrder();
     const r=wrap.getBoundingClientRect(); if(!r.width) return;
     for(let i=0;i<8;i++) setTimeout(function(){bloom(r.width/2+rnd(-110,110),r.height*.45+rnd(-70,70));},i*110);
   }
-  setTimeout(autoBurst,700);
-  window.addEventListener('hashchange',function(){setTimeout(autoBurst,450);});
+  if(!window.matchMedia('(hover: none)').matches){   // computers only: phones show the "touch me!" sign instead
+    setTimeout(autoBurst,700);
+    window.addEventListener('hashchange',function(){setTimeout(autoBurst,450);});
+  }
   logo.addEventListener('pointermove',function(e){
     const n=performance.now();
     if(n-last<130) return;
