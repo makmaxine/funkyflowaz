@@ -271,9 +271,9 @@ fieldset.opt legend{padding:0}
 /* order */
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start}
 @media (max-width:820px){.order{grid-template-columns:1fr}}
-.steps{list-style:none;margin:0 0 32px;padding:0;counter-reset:s;display:grid;gap:20px}
-.steps li{counter-increment:s;position:relative;padding-left:48px;font-size:15px;line-height:1.55}
-.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--line);border-radius:50%;font:700 14px/1 var(--mono)}
+.steps{list-style:none;margin:0 0 32px;padding:0;counter-reset:s;display:grid;gap:14px}
+.steps li{counter-increment:s;position:relative;padding-left:48px;font-size:15px;line-height:1.55;min-height:32px;display:flex;align-items:center}
+.steps li::before{content:counter(s);position:absolute;left:0;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border:1.5px solid var(--line);border-radius:50%;font:700 14px/1 var(--mono)}
 .steps strong{display:block;text-transform:uppercase;font-size:14px;letter-spacing:.04em}
 .form{display:grid;gap:18px}
 .form label{display:grid;gap:7px}
@@ -395,7 +395,7 @@ fieldset.opt legend{padding:0}
       <article class="offer">
         <span class="num">03</span>
         <h2>Bridal bouquets &amp; boutonnieres</h2>
-        <p>Where this all started. A bouquet that looks like you, with matching boutonnieres for the people standing next to you.</p>
+        <p>A bouquet that looks like you, with matching boutonnieres for the people standing next to you.</p>
       </article>
       <article class="offer">
         <span class="num">04</span>
@@ -420,10 +420,10 @@ fieldset.opt legend{padding:0}
       <div class="order">
         <div>
           <ol class="steps">
-            <li><strong>Tell me what you’d like</strong>Fill in the order form <span class="on-wide">on the right</span><span class="on-narrow">below</span>.</li>
-            <li><strong>Send your order</strong>Send it to me on WhatsApp, along with any reference photos you have.</li>
-            <li><strong>Pay with PayNow</strong>Once I confirm your order, pay me via PayNow.</li>
-            <li><strong>Get your flowers</strong>Pick up or delivery.</li>
+            <li><strong>Tell me what you’d like</strong></li>
+            <li><strong>Send your order</strong></li>
+            <li><strong>Pay a 50% deposit via PayNow</strong></li>
+            <li><strong>Get your flowers</strong></li>
           </ol>
           <div class="note">
             <h2>Note</h2>
@@ -434,7 +434,7 @@ fieldset.opt legend{padding:0}
           </div>
         </div>
         <div class="form" role="group" aria-label="Order form">
-          <fieldset class="opt"><legend class="label">Size</legend><div class="cards c3" id="size-pills"></div></fieldset>
+          <fieldset class="opt"><legend class="label">Size</legend><div class="pills" id="size-pills"></div></fieldset>
           <fieldset class="opt"><legend class="label">Type of arrangement</legend><div class="pills" id="type-pills"></div></fieldset>
           <fieldset class="opt"><legend class="label">Delivery or pickup</legend><div class="pills" id="get-pills"></div></fieldset>
           <div class="total" id="total-box" aria-live="polite">
@@ -462,7 +462,7 @@ fieldset.opt legend{padding:0}
     <h1 class="h1" tabindex="-1">FAQ</h1>
     <div class="faq">
       <details><summary>How do I order?</summary><p>Tap Order now, choose the size and type, and send your order on WhatsApp. I’ll reply to confirm the details and the total.</p></details>
-      <details><summary>Can I cancel my order?</summary><p>Cancellations made at least 48 hours before delivery or pick-up will receive a full refund. Unfortunately, we’re unable to cancel or refund orders once they’ve been prepared.</p></details>
+      <details><summary>Can I cancel my order?</summary><p>Cancellations made at least 48 hours before delivery or pick-up will be refunded, except for the 50% deposit. The deposit is non-refundable, as the flowers will usually have been ordered in advance by then. Unfortunately, we’re unable to cancel or refund orders once they’ve been prepared.</p></details>
       <details><summary>How should I care for my blooms?</summary><p>Change the water every 1 to 2 days and add the flower food that comes with your arrangement. Keep your flowers in a cool spot, away from direct sunlight and heat, and they’ll last longer.</p></details>
       <details><summary>How are the flowers selected?</summary><p>I pick seasonal flowers at the flower market, going with what stands out to me and what fits the brief you’ve shared.</p></details>
     </div>
@@ -489,7 +489,7 @@ const CONFIG = {
 const WORKS = {   // each inner [ ] is one row = one arrangement; the first picture in a row is shown large
   burgundy: [
     [
-      {spill:'anthurium',type:'photo',src:'works/IMG_7852.jpg',alt:'Dark anthuriums, burgundy blooms and green hydrangea in a tall arrangement'},
+      {spill:'cymbidium',type:'photo',src:'works/IMG_8097.jpg',alt:'Burgundy and pink arrangement with dark anthuriums on a round table'},
       {spill:'calla',type:'video',src:'works/IMG_7819.mp4',poster:'works/IMG_7819-poster.jpg',alt:'Tall burgundy urn arrangement at the front of the chapel'},
       {spill:'peppers',type:'video',src:'works/IMG_7884.mp4',poster:'works/IMG_7884-poster.jpg',alt:'Welcome table with a photo board and a burgundy arrangement'}
     ],
@@ -500,18 +500,18 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
     [
       {spill:'peony',type:'photo',src:'works/IMG_7851.jpg',alt:'Burgundy dahlias, orchid sprays and an anthurium in a round white vase on a welcome table'},
       {spill:'peony',type:'video',src:'works/IMG_7898.mp4',poster:'works/IMG_7898-poster.jpg',alt:'Welcome table with a burgundy arrangement, pens and green linen'},
-      {spill:'cymbidium',type:'photo',src:'works/IMG_8097.jpg',alt:'Burgundy and pink arrangement with dark anthuriums on a round table'}
+      {spill:'anthurium',type:'photo',src:'works/IMG_7852.jpg',alt:'Dark anthuriums, burgundy blooms and green hydrangea in a tall arrangement'}
     ]
   ],
   oriental: [
     [
       {spill:'hydrangea',type:'photo',src:'works/IMG_7326.jpg',alt:'Yellow orchids and pink hydrangea in a dark vase beside a white folding fan'},
-      {spill:'hydrangea',type:'video',src:'works/IMG_7325.mp4',poster:'works/IMG_7325-poster.jpg',alt:'Yellow phalaenopsis orchids over pink hydrangea'},
+      {spill:'rose',type:'video',src:'works/IMG_7345.mp4',poster:'works/IMG_7345-poster.jpg',alt:'Pink rose bridal bouquet, filmed up close'},
       {spill:'rose',type:'video',src:'works/IMG_7324.mp4',poster:'works/IMG_7324-poster.jpg',alt:'Pink and white bellflowers in a pale green vase'}
     ],
     [
       {spill:'rose',type:'photo',src:'works/IMG_7344.jpg',alt:'Pink rose bridal bouquet'},
-      {spill:'rose',type:'video',src:'works/IMG_7345.mp4',poster:'works/IMG_7345-poster.jpg',alt:'Pink rose bridal bouquet, filmed up close'},
+      {spill:'hydrangea',type:'video',src:'works/IMG_7325.mp4',poster:'works/IMG_7325-poster.jpg',alt:'Yellow phalaenopsis orchids over pink hydrangea'},
       {spill:'hydrangea',type:'photo',src:'works/IMG_7571.jpg',alt:'Yellow orchid and hydrangea centrepiece on a reception table'}
     ]
   ],
@@ -556,9 +556,9 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
   ]
 };
 const SIZES = [
-  {id:'classic',name:'Classic',cm:'~30-40cm',price:118,photo:'works/order/classic.jpg'},   // photo: e.g. 'works/order/classic.jpg' (empty shows a placeholder)
-  {id:'large',name:'Large',cm:'~40-50cm',price:158,photo:'works/order/large.jpg'},
-  {id:'xl',name:'Extra large',cm:'~50-60cm',price:198,photo:'works/order/xl.jpg'}
+  {id:'classic',name:'Classic',cm:'30cm',price:118},
+  {id:'large',name:'Large',cm:'40cm',price:158},
+  {id:'xl',name:'Extra large',cm:'50cm',price:198}
 ];
 const ARRANGEMENTS = [   // extra is added on top of the size price
   {id:'hand',name:'Hand bouquet',extra:0},
@@ -696,9 +696,7 @@ function cards(name,list,pic,txt){
     return '<label class="card"><input type="radio" name="'+name+'" value="'+o.id+'"'+(i===0?' checked':'')+'><span class="face"><span class="pic">'+pic(o)+'</span><span class="txt">'+txt(o)+'</span></span></label>';
   }).join('');
 }
-document.getElementById('size-pills').innerHTML=cards('size',SIZES,
-  function(s){return s.photo?'<img class="cover" src="'+s.photo+'" alt="'+s.name+' arrangement" loading="lazy">':'<span class="ph-empty">Photo coming soon</span>';},
-  function(s){return s.name+'<small>'+s.cm+'</small><b>$'+s.price+'</b>';});
+document.getElementById('size-pills').innerHTML=pills('size',SIZES,function(s){return s.name+'<small>'+s.cm+' · $'+s.price+'</small>';});
 document.getElementById('type-pills').innerHTML=pills('type',ARRANGEMENTS,function(a){return a.name+plus(a);});
 document.getElementById('get-pills').innerHTML=pills('get',GET,function(g){return g.name+plus(g);});
 const fName=document.getElementById('f-name');
