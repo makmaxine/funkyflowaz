@@ -84,6 +84,11 @@ main{flex:1;width:100%;position:relative;z-index:1}
 /* home */
 .home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(18px,4vw,48px) 56px}
 .logo-wrap{position:relative;width:min(380px,74vw);margin:0 0 26px}
+.touch-me{display:none;position:absolute;right:-2%;bottom:-4%;z-index:6;align-items:flex-start;gap:0;font:700 13px/1 var(--mono);letter-spacing:.02em;color:var(--head);pointer-events:none;transform:rotate(-8deg);animation:nudge 1.6s ease-in-out infinite;transition:opacity .4s}
+.touch-me svg{margin-top:-14px;margin-right:-4px}
+@keyframes nudge{0%,100%{transform:rotate(-8deg) translate(0,0)}50%{transform:rotate(-8deg) translate(-5px,-4px)}}
+@media (hover:none){.touch-me{display:flex}}   /* phones and tablets only */
+.logo-wrap.tapped .touch-me{opacity:0}
 .logo{display:block;width:100%;height:auto;overflow:visible;cursor:pointer;transform-origin:50% 60%}
 .bloom{position:absolute;left:0;top:0;z-index:5;pointer-events:none;line-height:0;will-change:transform,opacity;transform-origin:50% 45%}
 .bloom img{display:block;max-width:none;filter:drop-shadow(0 6px 8px rgba(70,45,0,.28))}
@@ -307,7 +312,7 @@ fieldset.opt legend{padding:0}
   <!-- HOME -->
   <section class="view home" id="view-home">
     <div class="hero">
-      <div class="logo-wrap" id="logo-wrap"><svg class="logo" viewBox="0 0 579.0 477.8" role="img" aria-label="funkyflowaz"><use href="#logo-art"/></svg></div>
+      <div class="logo-wrap" id="logo-wrap"><svg class="logo" viewBox="0 0 579.0 477.8" role="img" aria-label="funkyflowaz"><use href="#logo-art"/></svg><span class="touch-me" aria-hidden="true"><svg viewBox="0 0 40 30" width="34" height="26"><path d="M37 27C27 27 15 21 9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 7 6.5 15.5M9 7l8.5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>touch me!</span></div>
       <h1 class="big" id="home-title" tabindex="-1">Get weird, get flowers</h1>
       <div class="scroll-cue" aria-hidden="true">Scroll for my story<i></i></div>
     </div>
@@ -499,7 +504,6 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
     ],
     [
       {spill:'peony',type:'photo',src:'works/IMG_7851.jpg',alt:'Burgundy dahlias, orchid sprays and an anthurium in a round white vase on a welcome table'},
-      {spill:'peony',type:'video',src:'works/IMG_7898.mp4',poster:'works/IMG_7898-poster.jpg',alt:'Welcome table with a burgundy arrangement, pens and green linen'},
       {spill:'anthurium',type:'photo',src:'works/IMG_7852.jpg',alt:'Dark anthuriums, burgundy blooms and green hydrangea in a tall arrangement'}
     ]
   ],
@@ -522,7 +526,7 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
       {spill:'pitcher',type:'video',src:'works/IMG_8441.mp4',poster:'works/IMG_8441-poster.jpg',alt:'Pitcher plants and long green leaves around a glass vase'}
     ],
     [
-      {spill:'pumpkin',type:'photo',src:'works/IMG_8455.jpg',alt:'Red amaryllis, banksia and Chinese lanterns with pitcher plants on a wooden box'},
+      {spill:'pumpkin',type:'photo',src:'works/IMG_8455-v2.jpg',alt:'Red amaryllis, banksia and Chinese lanterns with pitcher plants on a wooden box'},
       {spill:'banksia',type:'video',src:'works/IMG_8400.mp4',poster:'works/IMG_8400-poster.jpg',alt:'Slow look around a red banksia arrangement with orange Chinese lanterns'},
       {spill:'banksia',type:'video',src:'works/IMG_8407.mp4',poster:'works/IMG_8407-poster.jpg',alt:'Red amaryllis and banksia with yellow pincushions, filmed up close'}
     ]
@@ -674,7 +678,7 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
   figs.forEach(function(fig){
     const k=fig.dataset.spill; let last=0;
     fig.addEventListener('pointerenter',function(e){warm(k); if(e.pointerType==='mouse') burst(k,e,6);});
-    fig.addEventListener('pointerdown',function(e){warm(k); burst(k,e,8);});
+    fig.addEventListener('pointerdown',function(e){warm(k); burst(k,e,e.pointerType==='mouse'?8:3+Math.floor(Math.random()*3));});   // phones: 3-5 per tap
     fig.addEventListener('pointermove',function(e){
       if(e.pointerType!=='mouse') return;
       const n=performance.now(); if(n-last<130) return; last=n;
@@ -795,7 +799,15 @@ updateOrder();
   }
   let last=0;
   logo.addEventListener('pointerenter',function(e){burst(e,6);});
-  logo.addEventListener('pointerdown',function(e){burst(e,8);});
+  logo.addEventListener('pointerdown',function(e){burst(e,8); wrap.classList.add('tapped');});
+  // flowers pop out on their own whenever Home opens, so phone visitors see them without knowing to tap
+  function autoBurst(){
+    if(document.documentElement.getAttribute('data-view')!=='home') return;
+    const r=wrap.getBoundingClientRect(); if(!r.width) return;
+    for(let i=0;i<8;i++) setTimeout(function(){bloom(r.width/2+rnd(-110,110),r.height*.45+rnd(-70,70));},i*110);
+  }
+  setTimeout(autoBurst,700);
+  window.addEventListener('hashchange',function(){setTimeout(autoBurst,450);});
   logo.addEventListener('pointermove',function(e){
     const n=performance.now();
     if(n-last<130) return;
