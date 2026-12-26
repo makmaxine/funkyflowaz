@@ -485,6 +485,7 @@ fieldset.opt legend{padding:0}
 'use strict';
 
 /* ===== EDIT ME ===== */
+const PHONE = window.matchMedia('(max-width: 640px)');   // phone-sized screens
 const CONFIG = {
   whatsapp: '6590037392',            // your number with country code, no + or spaces
   instagram: 'funkyflowaz',
@@ -649,7 +650,7 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
   let live=0;
   function spill(k,x,y){            // x,y in page coordinates
     const f=FLOWERS[k]; if(!f||live>40) return;
-    const long=rnd(56,98);
+    const long=rnd(56,98)*(PHONE.matches?.7:1);   // 30% smaller on phone screens
     const w=f[0]>=f[1]?long:long*f[0]/f[1], h=f[0]>=f[1]?long*f[1]/f[0]:long;
     const el=document.createElement('div'); el.className='spill';
     const img=document.createElement('img');
@@ -765,7 +766,7 @@ updateOrder();
   function bloom(x,y){
     if(live>34) return;
     const ph=next();
-    const long=rnd(56,98);                       // longest side in px
+    const long=rnd(56,98)*(PHONE.matches?.7:1);   // longest side in px; 30% smaller on phone screens
     const w=ph.w>=ph.h?long:long*ph.w/ph.h;
     const h=ph.w>=ph.h?long*ph.h/ph.w:long;
     const el=document.createElement('div');
