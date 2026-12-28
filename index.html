@@ -156,6 +156,8 @@ main{flex:1;width:100%;position:relative;z-index:1}
 .wrow.flip .work:first-child{grid-column:2}
 .wrow.flip .work:nth-child(2),.wrow.flip .work:nth-child(3){grid-column:1}
 .wrow.n2 .work:nth-child(2){grid-row:1 / span 2}
+.wrow.n1{grid-template-columns:1fr;grid-template-rows:auto;width:66.6%;margin:0 auto}
+.wrow.n1 .work:first-child{grid-column:1;grid-row:1}
 .work{margin:0}
 .work .photo{aspect-ratio:3/4}
 .photo video{display:block;width:100%;height:100%;object-fit:cover}
@@ -494,17 +496,17 @@ const CONFIG = {
 const WORKS = {   // each inner [ ] is one row = one arrangement; the first picture in a row is shown large
   burgundy: [
     [
-      {spill:'cymbidium',type:'photo',src:'works/IMG_8097.jpg',alt:'Burgundy and pink arrangement with dark anthuriums on a round table'},
-      {spill:'calla',type:'video',src:'works/IMG_7819.mp4',poster:'works/IMG_7819-poster.jpg',alt:'Tall burgundy urn arrangement at the front of the chapel'},
-      {spill:'peppers',type:'video',src:'works/IMG_7884.mp4',poster:'works/IMG_7884-poster.jpg',alt:'Welcome table with a photo board and a burgundy arrangement'}
+      {orig:'Gemini_Generated_Image_7b4907c6a7e5cef2',spill:'anthurium',type:'photo',src:'works/burgundy-urn.jpg',alt:'Burgundy anthuriums, orchids, kangaroo paw and hanging amaranthus in a white ribbed urn'},
+      {orig:'IMG_7819 (1)',spill:'calla',type:'video',src:'works/IMG_7819-v2.mp4',poster:'works/IMG_7819-v2-poster.jpg',alt:'Tall burgundy urn arrangement at the front of the chapel'},
+      {orig:'IMG_7884 (1)',spill:'peppers',type:'video',src:'works/IMG_7884-v2.mp4',poster:'works/IMG_7884-v2-poster.jpg',alt:'Welcome table with a photo board and a burgundy arrangement'}
     ],
     [
-      {spill:'amaranthus',type:'photo',src:'works/IMG_7892.jpg',alt:'Burgundy bridal bouquet with trailing amaranthus on a green-draped table'},
-      {spill:'anthurium',type:'video',src:'works/IMG_7900.mp4',poster:'works/IMG_7900-poster.jpg',alt:'Bridal bouquet of dark anthuriums and burgundy blooms held up to the camera'}
+      {orig:'photo_6165513128251167396_y (1)',spill:'amaranthus',type:'photo',src:'works/burgundy-bouquet.jpg',alt:'Burgundy bridal bouquet with trailing amaranthus on a green-draped table'},
+      {orig:'IMG_7900 (1)',spill:'anthurium',type:'video',src:'works/IMG_7900-v2.mp4',poster:'works/IMG_7900-v2-poster.jpg',alt:'Bridal bouquet of dark anthuriums and burgundy blooms held up to the camera'},
+      {orig:'IMG_8040 (1)',spill:'cymbidium',type:'video',src:'works/IMG_8040.mp4',poster:'works/IMG_8040-poster.jpg',alt:'Bridesmaids holding burgundy bouquets with orchids'}
     ],
     [
-      {spill:'peony',type:'photo',src:'works/IMG_7851.jpg',alt:'Burgundy dahlias, orchid sprays and an anthurium in a round white vase on a welcome table'},
-      {spill:'anthurium',type:'photo',src:'works/IMG_7852.jpg',alt:'Dark anthuriums, burgundy blooms and green hydrangea in a tall arrangement'}
+      {orig:'photo_6165513128251167397_y (1)',spill:'peony',type:'photo',src:'works/burgundy-welcome-vase.jpg',alt:'Burgundy dahlias, orchid sprays and an anthurium in a round white vase on a welcome table'}
     ]
   ],
   oriental: [
@@ -526,7 +528,7 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
       {spill:'pitcher',type:'video',src:'works/IMG_8441.mp4',poster:'works/IMG_8441-poster.jpg',alt:'Pitcher plants and long green leaves around a glass vase'}
     ],
     [
-      {spill:'pumpkin',type:'photo',src:'works/IMG_8455-v2.jpg',alt:'Red amaryllis, banksia and Chinese lanterns with pitcher plants on a wooden box'},
+      {orig:'IMG_8455',spill:'pumpkin',type:'photo',src:'works/IMG_8455-v2.jpg',alt:'Red amaryllis, banksia and Chinese lanterns with pitcher plants on a wooden box'},
       {spill:'banksia',type:'video',src:'works/IMG_8400.mp4',poster:'works/IMG_8400-poster.jpg',alt:'Slow look around a red banksia arrangement with orange Chinese lanterns'},
       {spill:'banksia',type:'video',src:'works/IMG_8407.mp4',poster:'works/IMG_8407-poster.jpg',alt:'Red amaryllis and banksia with yellow pincushions, filmed up close'}
     ]
@@ -553,8 +555,8 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
       {spill:'gerbera',type:'photo',src:'works/IMG_5718.jpg',alt:'Pink gerberas, orange alstroemeria and dahlias in a tall bunch'}
     ],
     [
-      {spill:'gloriosa',type:'photo',src:'works/sneaks-gloriosa.jpg',alt:'Red gloriosa lilies and orange blooms in a white vase on a candlelit table'},
-      {spill:'gloriosa',type:'photo',src:'works/reception-tables.jpg',alt:'Reception tables set with small flower arrangements'},
+      {orig:'Maxine + Quan Rui Sneaks-112 (1)',spill:'gloriosa',type:'photo',src:'works/sneaks-gloriosa.jpg',alt:'Red gloriosa lilies and orange blooms in a white vase on a candlelit table'},
+      {orig:'photo_6168241072434255223_w (1)',spill:'gloriosa',type:'photo',src:'works/reception-tables.jpg',alt:'Reception tables set with small flower arrangements'},
       {spill:'cabbage',type:'photo',src:'works/IMG_7120.jpg',alt:'Pink carnations, ornamental cabbage and orange berries'}
     ]
   ]
