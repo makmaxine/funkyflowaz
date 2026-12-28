@@ -84,7 +84,7 @@ main{flex:1;width:100%;position:relative;z-index:1}
 /* home */
 .home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 clamp(18px,4vw,48px) 56px}
 .logo-wrap{position:relative;width:min(380px,74vw);margin:0 0 26px}
-.touch-me{display:flex;position:absolute;right:-2%;bottom:-4%;z-index:6;align-items:flex-start;gap:0;font:700 13px/1 var(--mono);letter-spacing:.02em;color:var(--head);pointer-events:none;transform:rotate(-8deg);animation:nudge 1.6s ease-in-out infinite;transition:opacity .4s}
+.touch-me{display:flex;position:absolute;right:5%;bottom:3%;z-index:6;align-items:flex-start;gap:0;font:700 13px/1 var(--mono);letter-spacing:.02em;color:var(--head);pointer-events:none;transform:rotate(-8deg);animation:nudge 1.6s ease-in-out infinite;transition:opacity .4s}
 .touch-me svg{margin-top:-14px;margin-right:-4px}
 @keyframes nudge{0%,100%{transform:rotate(-8deg) translate(0,0)}50%{transform:rotate(-8deg) translate(-5px,-4px)}}
 .logo-wrap.tapped .touch-me{opacity:0}
@@ -100,11 +100,16 @@ main{flex:1;width:100%;position:relative;z-index:1}
   75%{transform:rotate(3deg) scale(.98,1.03)}
   100%{transform:none}
 }
-.big{font:700 clamp(20px,4.3vw,51px)/1 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:var(--head);margin:0 0 34px;max-width:12ch}
+.big{font:700 clamp(16px,3.44vw,41px)/1 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:var(--head);margin:0 0 34px;max-width:12ch}
 .hero{min-height:calc(100svh - 120px);width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:12px;font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;opacity:.85;margin-top:6px}
-.scroll-cue i{display:block;width:2px;height:38px;background:var(--ink);transform-origin:top;animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.scroll-cue .squiggle{display:block;overflow:visible}
+.scroll-cue .squiggle path{stroke-dasharray:1;stroke-dashoffset:1;animation:squiggle 2.4s ease-in-out infinite}
+.scroll-cue .squiggle .tip{animation-name:squiggle-tip}
+/* the squiggle draws itself downward, the arrowhead pops on, then both fade and repeat */
+@keyframes squiggle{0%{stroke-dashoffset:1;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes squiggle-tip{0%,50%{stroke-dashoffset:1;opacity:1}65%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@media (prefers-reduced-motion:reduce){.scroll-cue .squiggle path{stroke-dashoffset:0}}
 /* scroll story */
 .tale{width:min(1000px,100%);margin:0 auto;padding:0 0 4vh;text-align:left}
 .beat{display:grid;align-items:center;gap:clamp(24px,5vw,64px);padding:clamp(28px,6vh,64px) 0}
@@ -112,7 +117,7 @@ main{flex:1;width:100%;position:relative;z-index:1}
 .beat.flip{grid-template-columns:.75fr 1.25fr}
 .beat.flip .beat-photo{order:-1}
 .kicker{display:block;font:700 12px/1 var(--mono);letter-spacing:.16em;color:var(--head);margin:0 0 12px}
-.beat p{font:400 clamp(20px,3vw,34px)/1.42 var(--mono);letter-spacing:-.02em;margin:0;color:var(--ink)}
+.beat p{font:400 clamp(14px,2.1vw,24px)/1.5 var(--mono);letter-spacing:-.02em;margin:0;color:var(--ink)}
 .beat em{font-style:normal;font-weight:700;color:var(--head)}
 .beat .w{opacity:.14;transition:opacity .35s ease}
 .beat .w.on{opacity:1}
@@ -120,7 +125,7 @@ main{flex:1;width:100%;position:relative;z-index:1}
 .tale-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.alt:hover{border-color:var(--head);color:var(--head)}
-.beat.finale p{font:700 clamp(24px,4.6vw,54px)/1.1 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:var(--head);max-width:20ch;margin:0 auto}
+.beat.finale p{font:700 clamp(17px,3.22vw,38px)/1.12 var(--mono);letter-spacing:-.04em;text-transform:uppercase;color:var(--head);max-width:20ch;margin:0 auto}
 .beat-photo{margin:0;aspect-ratio:var(--ar,3/4);overflow:hidden;border:1.5px solid var(--line);border-radius:24px;background:var(--field);opacity:0;transform:translateY(60px) rotate(var(--rot,3deg)) scale(.96);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .beat-photo.in{opacity:1;transform:rotate(calc(var(--rot,3deg) / 2))}
 .photo,.beat-photo{position:relative}
@@ -130,7 +135,7 @@ main{flex:1;width:100%;position:relative;z-index:1}
 @media (max-width:720px){
   .beat,.beat.has-photo,.beat.flip{grid-template-columns:1fr;gap:20px;padding:32px 0}
   .beat.flip .beat-photo{order:0}
-  .beat p{font-size:19px;line-height:1.45}
+  .beat p{font-size:13.3px;line-height:1.55}
   .beat-photo{width:min(64%,250px);justify-self:center}
   .beat-photo[style*="9/16"]{width:min(52%,210px)}
   .beat.finale{padding:56px 0 40px}
@@ -315,36 +320,39 @@ fieldset.opt legend{padding:0}
     <div class="hero">
       <div class="logo-wrap" id="logo-wrap"><svg class="logo" viewBox="0 0 579.0 477.8" role="img" aria-label="funkyflowaz"><use href="#logo-art"/></svg><span class="touch-me" aria-hidden="true"><svg viewBox="0 0 40 30" width="34" height="26"><path d="M37 27C27 27 15 21 9 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M9 7 6.5 15.5M9 7l8.5 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>touch me!</span></div>
       <h1 class="big" id="home-title" tabindex="-1">Get weird, get flowers</h1>
-      <div class="scroll-cue" aria-hidden="true">Scroll for my story<i></i></div>
+      <div class="scroll-cue" aria-hidden="true">Scroll for my story<svg class="squiggle" viewBox="0 0 24 45" width="24" height="45"><path pathLength="1" d="M12 1.5C5 5 19 9.2 12 13.4S5 21.8 12 26 19 32.3 12 35.8v6.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path pathLength="1" class="tip" d="M5.5 35.6 12 42.6l6.5-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     </div>
 
     <!-- scroll story: words light up as you scroll, photos slide in -->
     <div class="tale" id="my-story" aria-label="My story">
       <section class="beat">
-        <div><p>People who know me will tell you I was <em>never a flower person</em>. I didn’t get the fuss, I’d never pay for flowers, and I definitely never asked my partner to buy me any.</p></div>
+        <div><p>People who know me will tell you I was <em>never a flower person</em>. I didn’t get the appeal, I’d never pay for flowers, and I definitely never asked my partner to buy me any.</p></div>
       </section>
       <section class="beat has-photo">
         <div><p>Then <em>I got married</em>, and decided to do my own wedding flowers.</p></div>
         <figure class="beat-photo" style="--rot:3deg;--ar:1/1"><img src="works/story/story-02.jpg" alt="Our wedding venue, with painted portraits of us and my flower arrangements" loading="lazy"></figure>
       </section>
       <section class="beat has-photo flip">
-        <div><p>Somewhere in that DIY project, <em>something clicked</em>. Going to the flower market. Seeing what’s in season and what calls out to me. Working out how all those beautiful pieces fit together into one arrangement. Then handing it to someone who appreciates it as much as I do.</p></div>
+        <div><p>Somewhere in that DIY project, <em>something clicked</em>. Going to the flower market. Seeing what’s in season and what calls out to me. Working out how all those beautiful pieces fit together into one arrangement. No two arrangements are ever the same. How beautiful is that?</p></div>
         <figure class="beat-photo" style="--rot:-3deg;--ar:9/16"><video src="works/story/story-03.mp4" poster="works/story/story-03-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Arranging the wedding flowers outdoors"></video></figure>
       </section>
       <section class="beat has-photo">
-        <div><p>It gave me so much energy that I was <em>almost unstoppable</em>.</p></div>
+        <div><p>The whole creative process gave me so much energy that I was <em>almost unstoppable</em>. No, really.</p></div>
         <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-04.jpg" alt="Our wedding reception tables set with my flower arrangements" loading="lazy"></figure>
       </section>
       <section class="beat has-photo flip">
-        <div><p>Alongside my corporate job, I suddenly had a second one. I’d be arranging flowers at <em>3 or 4 a.m.</em>, not because I had to, but because I wanted to.</p></div>
+        <div><p>Even with a day job that took 12–15 hours a day, I’d be arranging flowers at <em>2 or 3 a.m.</em>, simply because… I had itchy fingers. The giveaway? My phone gallery filled up with screenshots of flower arrangements, and random flowers I’d spotted on the street.</p></div>
         <figure class="beat-photo" style="--rot:-2deg;--ar:3/4"><img src="works/story/story-05.jpg" alt="Tables crowded with buckets of dahlias, stock and anthuriums" loading="lazy"></figure>
       </section>
       <section class="beat has-photo">
-        <div><p>So here I am, putting myself out there and doing something with what excites me. The energy seems to be catching, and <em>I don’t want to stop here</em>.</p></div>
+        <div><p>So here I am, choosing to do something that truly excites me. More than just flowers, it’s me doing myself a favour and letting myself <em>“play”</em>, even when adulthood says there are more important things to do.</p></div>
         <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-06.jpg" alt="Red gloriosa lilies and orange blooms in a white vase on a candlelit table" loading="lazy"></figure>
       </section>
+      <section class="beat">
+        <div><p>I love putting together blooms that are <em>quirky</em> and a little off the beaten path, just because, why not? If my work speaks to you, it’d mean a ton if you’d support this little passion project of mine ❤️</p></div>
+      </section>
       <section class="beat finale">
-        <p>There’s no big plan or strategy. I just want to enjoy what I do and see where it takes me.</p>
+        <p>Beauty is everywhere. It’s all perspective 😉</p>
         <div class="tale-cta">
           <a class="btn" href="#works">See my past works</a>
           <a class="btn alt" href="#flowers">Order flowers</a>
