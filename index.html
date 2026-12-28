@@ -387,7 +387,7 @@ fieldset.opt legend{padding:0}
       <h3>Others</h3>
       <div class="works" data-works="other"></div>
       <div class="works-cta">
-        <a class="btn" data-enquire="a bespoke arrangement" href="#works" target="_blank" rel="noopener">Ask for your own</a>
+        <a class="btn" href="#flowers">Order flowers now</a>
       </div>
     </section>
   </section>
@@ -615,9 +615,22 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
   if(still||!('IntersectionObserver' in window)){ works.forEach(function(v){v.controls=true;}); return; }
   const visible=new Set(), blocked=new Set();
   function mark(v,on){ const box=v.closest('.photo,.beat-photo'); if(box) box.classList.toggle('needs-tap',on); }
+  // iPhones can show an MP4 as an image, which loops silently and isn't covered by autoplay limits
+  // (e.g. Low Power Mode). If a video is blocked, swap in that image; other phones keep the tap-to-play button.
+  function imgFallback(v){
+    if(v._triedImg) return; v._triedImg=true;
+    const img=new Image();
+    img.alt=v.getAttribute('aria-label')||''; img.decoding='async';
+    img.onload=function(){
+      if(!v.paused||!v.parentNode) return;            // it started playing after all
+      io.unobserve(v); visible.delete(v); blocked.delete(v);
+      v.replaceWith(img); mark(img,false);
+    };
+    img.src=v.currentSrc||v.src;                        // browsers that can't do this just fire an error: no change
+  }
   function tryPlay(v){
     const p=v.play();
-    if(p&&p.then) p.then(function(){blocked.delete(v);mark(v,false);}).catch(function(){blocked.add(v);mark(v,true);});
+    if(p&&p.then) p.then(function(){blocked.delete(v);mark(v,false);}).catch(function(){blocked.add(v);mark(v,true);imgFallback(v);});
   }
   vids.forEach(function(v){ v.addEventListener('playing',function(){blocked.delete(v);mark(v,false);}); });
   const io=new IntersectionObserver(function(es){
