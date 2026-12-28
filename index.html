@@ -522,8 +522,8 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
     ],
     [
       {spill:'rose',type:'photo',src:'works/IMG_7344.jpg',alt:'Pink rose bridal bouquet'},
-      {spill:'hydrangea',type:'video',src:'works/IMG_7325.mp4',poster:'works/IMG_7325-poster.jpg',alt:'Yellow phalaenopsis orchids over pink hydrangea'},
-      {orig:'photo_6165513128251167473_y',spill:'hydrangea',type:'photo',src:'works/oriental-centrepiece.jpg',alt:'Yellow orchids over pink hydrangea in a dark vase on a reception table'}
+      {spill:'yellow-orchid',type:'video',src:'works/IMG_7325.mp4',poster:'works/IMG_7325-poster.jpg',alt:'Yellow phalaenopsis orchids over pink hydrangea'},
+      {orig:'photo_6165513128251167473_y',spill:'yellow-orchid',type:'photo',src:'works/oriental-centrepiece.jpg',alt:'Yellow orchids over pink hydrangea in a dark vase on a reception table'}
     ]
   ],
   festive: [
@@ -550,13 +550,13 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
       {spill:'carnation',type:'video',src:'works/IMG_7106.mp4',poster:'works/IMG_7106-poster.jpg',alt:'Lilac carnations, protea and pink sprays in a glass vase'}
     ],
     [
-      {orig:'Gemini_Generated_Image (3)',spill:'cymbidium',type:'photo',src:'works/others-moss-bowl.jpg',alt:'Yellow phalaenopsis orchids, orange marigolds and pink scabiosa in a moss bowl'},
+      {orig:'Gemini_Generated_Image (3)',spill:'yellow-orchid',type:'photo',src:'works/others-moss-bowl.jpg',alt:'Yellow phalaenopsis orchids, orange marigolds and pink scabiosa in a moss bowl'},
       {orig:'Gemini_Generated_Image (5)',spill:'celosia',type:'photo',src:'works/others-moss-bowls.jpg',alt:'Moss bowls with yellow orchids and orange marigolds on a marble table'},
-      {spill:'cymbidium',type:'video',src:'works/IMG_5646.mp4',poster:'works/IMG_5646-poster.jpg',alt:'Yellow orchids and pink scabiosa in a moss bowl, filmed on a marble table'}
+      {spill:'yellow-orchid',type:'video',src:'works/IMG_5646.mp4',poster:'works/IMG_5646-poster.jpg',alt:'Yellow orchids and pink scabiosa in a moss bowl, filmed on a marble table'}
     ],
     [
-      {orig:'photo_6165513128251167446_y',spill:'peony',type:'photo',src:'works/others-peony.jpg',alt:'Pink peonies, ranunculus and orange tulips in a blue vase'},
-      {spill:'peony',type:'video',src:'works/IMG_6278.mp4',poster:'works/IMG_6278-poster.jpg',alt:'Pink peonies, ranunculus and tulips in a blue vase, filmed up close'},
+      {orig:'photo_6165513128251167446_y',spill:'peony-pink',type:'photo',src:'works/others-peony.jpg',alt:'Pink peonies, ranunculus and orange tulips in a blue vase'},
+      {spill:'tulip',type:'video',src:'works/IMG_6278.mp4',poster:'works/IMG_6278-poster.jpg',alt:'Pink peonies, ranunculus and tulips in a blue vase, filmed up close'},
       {spill:'gerbera',type:'photo',src:'works/IMG_5718.jpg',alt:'Pink gerberas, orange alstroemeria and dahlias in a tall bunch'}
     ],
     [
@@ -646,7 +646,7 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
     banksia:[210,320],lantern:[174,319],pitcher:[155,276],pumpkin:[154,143],
     cabbage:[320,296],carnation:[183,194],celosia:[317,279],gerbera:[231,243],allium:[236,216],
     amaranthus:[126,294],anthurium:[149,228],peony:[131,134],calla:[90,293],peppers:[183,241],cymbidium:[320,250],
-    rose:[185,170],hydrangea:[186,188],gloriosa:[283,320]
+    rose:[185,170],hydrangea:[186,188],gloriosa:[283,320],tulip:[278,320],'peony-pink':[320,301],'yellow-orchid':[320,271]
   };
   const layer=document.createElement('div'); layer.className='spill-layer'; layer.setAttribute('aria-hidden','true');
   document.body.appendChild(layer);
