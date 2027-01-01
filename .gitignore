@@ -4,3 +4,15 @@ FF.html
 .DS_Store
 works-removed/
 studio-hq/
+
+# only the website files get uploaded; loose files in this folder stay private
+/*.jpg
+/*.jpeg
+/*.png
+/*.gif
+/*.webp
+/*.heic
+/*.HEIC
+/*.mov
+/*.MOV
+/*.mp4
