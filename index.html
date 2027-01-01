@@ -150,12 +150,19 @@ main{flex:1;width:100%;position:relative;z-index:1}
 .needs-tap::after{content:'';position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(43,38,6,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z' fill='%23F6F4DA'/%3E%3C/svg%3E") center/26px no-repeat;pointer-events:none}
 .beat-photo img,.beat-photo video{display:block;width:100%;height:100%;object-fit:cover}
 .beat-photo[style*="9/16"]{max-width:300px;justify-self:center}
+.beat-pair{display:flex;gap:clamp(12px,2vw,22px);align-items:center;justify-content:center}
+.beat-pair .beat-photo{flex:1 1 0;min-width:0;max-width:none;width:auto}
+.beat.flip .beat-pair{order:-1}
+.beat-pair .beat-photo[style*="9/16"]{flex-grow:.5625}.beat-pair .beat-photo[style*="2/3"]{flex-grow:.667}.beat-pair .beat-photo[style*="3/4"]{flex-grow:.75}
 @media (max-width:720px){
   .beat,.beat.has-photo,.beat.flip{grid-template-columns:1fr;gap:20px;padding:32px 0}
   .beat.flip .beat-photo{order:0}
   .beat p{font-size:13.3px;line-height:1.55}
   .beat-photo{width:min(64%,250px);justify-self:center}
   .beat-photo[style*="9/16"]{width:min(52%,210px)}
+  .beat-pair{width:min(92%,380px);justify-self:center;gap:12px}
+  .beat.flip .beat-pair{order:0}
+  .beat-pair .beat-photo,.beat-pair .beat-photo[style*="9/16"]{width:auto;border-radius:18px}
   .beat.finale{padding:56px 0 40px}
   .hero{min-height:calc(88svh - 110px)}
 }
@@ -304,6 +311,30 @@ fieldset.opt legend{padding:0}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{margin:0 0 20px;max-width:58ch;font-size:15px;line-height:1.6}
 
+/* order page photo wall */
+.ow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.ow-tile{position:relative;margin:0;aspect-ratio:1/1;overflow:hidden;border:1.5px solid var(--line);border-radius:22px;background:var(--field)}
+.ow-tile img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ow-tag{position:absolute;left:8px;bottom:8px;padding:5px 9px;font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on-field);background:rgba(255,253,239,.92);border:1px solid var(--line);border-radius:999px}
+.ow-price{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:14px 12px;aspect-ratio:auto;min-height:100%;background:var(--olive);color:var(--on-olive);border-color:var(--olive)}
+.ow-price .label{font-size:11px}
+.ow-price ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font:700 13px/1.25 var(--mono)}
+.ow-price ul span{font-weight:400}
+.ow-price .btn{align-self:flex-start;margin-top:2px;padding:11px 16px;font-size:12px;color:var(--on-field);background:var(--field)}
+.ow-tile:nth-child(n+7){display:none}
+@media (min-width:561px){
+  .ow{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .ow-tile{border-radius:24px}
+  .ow-tile:nth-child(n+7){display:block}
+  .ow-tag{left:10px;bottom:10px;font-size:11px;padding:6px 10px}
+  .ow-price{padding:18px 18px}
+  .ow-price .label{font-size:12px}
+  .ow-price ul{font-size:clamp(13px,1.5vw,16px);gap:5px}
+  .ow-price .btn{padding:13px 20px;font-size:13px}
+}
+@media (hover:hover){.ow-tile:hover img{transform:scale(1.05)}}
+#view-flowers .ow+.order-wrap{margin-top:40px}
+
 /* order */
 .order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start}
 @media (max-width:820px){.order{grid-template-columns:1fr}}
@@ -351,28 +382,23 @@ fieldset.opt legend{padding:0}
 
     <!-- scroll story: words light up as you scroll, photos slide in -->
     <div class="tale" id="my-story" aria-label="My story">
-      <section class="beat">
-        <div><p>Ask anyone who knows me: I was <em>never a flower person</em>. I’d never pay for flowers, let alone ask my partner to buy me any.</p></div>
-      </section>
       <section class="beat has-photo">
-        <div><p>Then <em>I got married</em>, and decided to do my own wedding flowers.</p></div>
+        <div><p>Ask anyone who knows me: I was <em>never a flower person</em>. I’d never pay for flowers, let alone ask my partner to buy me any. Then <em>I got married</em>, and decided to do my own wedding flowers.</p></div>
         <figure class="beat-photo" style="--rot:3deg;--ar:1/1"><img src="works/story/story-02.jpg" alt="Our wedding venue, with painted portraits of us and my flower arrangements" loading="lazy"></figure>
       </section>
       <section class="beat has-photo flip">
-        <div><p>Somewhere in that DIY project, <em>something clicked</em>. The flower market. What’s in season. What calls out to me. Figuring out how all the pieces fit together. No two arrangements are ever the same. How beautiful is that?</p></div>
-        <figure class="beat-photo" style="--rot:-3deg;--ar:9/16"><video src="works/story/story-03.mp4" poster="works/story/story-03-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Arranging the wedding flowers outdoors"></video></figure>
+        <div><p>Somewhere in that DIY project, <em>something clicked</em>. The flower market. What’s in season. What calls out to me. Figuring out how all the pieces fit together. No two arrangements are ever the same. How beautiful is that? It gave me so much energy, I was <em>almost unstoppable</em>. No, really.</p></div>
+        <div class="beat-pair">
+          <figure class="beat-photo" style="--rot:-3deg;--ar:9/16"><video src="works/story/story-03.mp4" poster="works/story/story-03-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Arranging the wedding flowers outdoors"></video></figure>
+          <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-04.jpg" alt="Our wedding reception tables set with my flower arrangements" loading="lazy"></figure>
+        </div>
       </section>
       <section class="beat has-photo">
-        <div><p>It gave me so much energy, I was <em>almost unstoppable</em>. No, really.</p></div>
-        <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-04.jpg" alt="Our wedding reception tables set with my flower arrangements" loading="lazy"></figure>
-      </section>
-      <section class="beat has-photo flip">
-        <div><p>Even on 12–15-hour workdays, I’d be arranging flowers at <em>2 or 3 a.m.</em> Itchy fingers. The giveaway? A camera roll full of flower screenshots, and random blooms I’d spotted on the street.</p></div>
-        <figure class="beat-photo" style="--rot:-2deg;--ar:3/4"><img src="works/story/story-05.jpg" alt="Tables crowded with buckets of dahlias, stock and anthuriums" loading="lazy"></figure>
-      </section>
-      <section class="beat has-photo">
-        <div><p>So here I am, doing something that truly excites me, and letting myself <em>“play”</em>, even when adulthood says there are more important things to do.</p></div>
-        <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-06.jpg" alt="Red gloriosa lilies and orange blooms in a white vase on a candlelit table" loading="lazy"></figure>
+        <div><p>Even on 12–15-hour workdays, I’d be arranging flowers at <em>2 or 3 a.m.</em> Itchy fingers. So here I am, doing something that truly excites me, and letting myself <em>“play”</em>, even when adulthood says there are more important things to do.</p></div>
+        <div class="beat-pair">
+          <figure class="beat-photo" style="--rot:-2deg;--ar:3/4"><img src="works/story/story-05.jpg" alt="Tables crowded with buckets of dahlias, stock and anthuriums" loading="lazy"></figure>
+          <figure class="beat-photo" style="--rot:3deg;--ar:2/3"><img src="works/story/story-06.jpg" alt="Red gloriosa lilies and orange blooms in a white vase on a candlelit table" loading="lazy"></figure>
+        </div>
       </section>
       <section class="beat">
         <div><p>I don’t like to play safe &amp; predictable with my arrangements. Think <em>pitcher plants, banksias, peppers on the vine and cabbages</em>, mixed with blooms you didn’t know you needed. <em>Get weird, get flowers</em> ❤️</p></div>
@@ -465,6 +491,21 @@ fieldset.opt legend{padding:0}
   <section class="view page" id="view-flowers" hidden>
     <h1 class="h1" tabindex="-1">Order flowers</h1>
 
+    <ul class="ow" aria-label="Bouquets and vase arrangements I’ve made">
+      <li class="ow-tile"><img src="works/IMG_7344.jpg" alt="Pink roses hand bouquet, held in hand" loading="lazy" decoding="async" style="object-position:60% 62%"><span class="ow-tag">Hand bouquet</span></li>
+      <li class="ow-tile ow-price">
+        <span class="label">Bouquets from</span>
+        <ul id="ow-prices"><li>$118 <span>Classic</span></li><li>$158 <span>Large</span></li><li>$198 <span>Extra large</span></li></ul>
+        <a class="btn" href="#flowers" data-scroll="order-form">Order now</a>
+      </li>
+      <li class="ow-tile"><img src="works/others-peony.jpg" alt="Coral peonies, tulips and ranunculus in a blue ceramic vase" loading="lazy" decoding="async" style="object-position:50% 30%"><span class="ow-tag">Vase arrangement</span></li>
+      <li class="ow-tile"><img src="works/offerings/bridal.jpg" alt="Burgundy bridal bouquet with trailing amaranthus against a white wall" loading="lazy" decoding="async" style="object-position:50% 32%"><span class="ow-tag">Hand bouquet</span></li>
+      <li class="ow-tile"><img src="works/others-orchid-hydrangea.jpg" alt="Green orchids, blue hydrangea and pink roses in a glass vase" loading="lazy" decoding="async" style="object-position:50% 45%"><span class="ow-tag">Vase arrangement</span></li>
+      <li class="ow-tile"><img src="works/IMG_7120.jpg" alt="Pink carnations and ornamental cabbage bouquet" loading="lazy" decoding="async" style="object-position:50% 60%"><span class="ow-tag">Hand bouquet</span></li>
+      <li class="ow-tile"><img src="works/IMG_8880-v2.jpg" alt="Orchids, roses and hydrangea in a black vase, surrounded by aubergines, chillies and shallots" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ow-tag">Vase arrangement</span></li>
+      <li class="ow-tile"><img src="works/others-allium.jpg" alt="Purple allium, gerberas and celosia in a glass vase" loading="lazy" decoding="async" style="object-position:50% 35%"><span class="ow-tag">Vase arrangement</span></li>
+    </ul>
+
     <div class="order-wrap" id="order-form">
       <div class="order">
         <div>
@@ -533,50 +574,51 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
   burgundy: [
     [
       {orig:'Gemini_Generated_Image_7b4907c6a7e5cef2',spill:'anthurium',type:'photo',src:'works/burgundy-urn.jpg',alt:'Burgundy anthuriums, orchids, kangaroo paw and hanging amaranthus in a white ribbed urn'},
-      {orig:'IMG_7900 (1)',spill:'anthurium',type:'video',src:'works/IMG_7900-v2.mp4',poster:'works/IMG_7900-v2-poster.jpg',alt:'Bridal bouquet of dark anthuriums and burgundy blooms held up to the camera'},
+      {orig:'IMG_7900 (1)',spill:'peony',type:'video',src:'works/IMG_7900-v2.mp4',poster:'works/IMG_7900-v2-poster.jpg',alt:'Bridal bouquet of dark anthuriums and burgundy blooms held up to the camera'},
       {orig:'IMG_8040 (1)',spill:'cymbidium',type:'video',src:'works/IMG_8040.mp4',poster:'works/IMG_8040-poster.jpg',alt:'Bridesmaids holding burgundy bouquets with orchids'}
     ],
     [
       {orig:'photo_6165513128251167396_y (1)',spill:'amaranthus',type:'photo',src:'works/burgundy-bouquet.jpg',alt:'Burgundy bridal bouquet with trailing amaranthus on a green-draped table'},
       {orig:'IMG_7819 (1)',spill:'calla',type:'video',src:'works/IMG_7819-v2.mp4',poster:'works/IMG_7819-v2-poster.jpg',alt:'Tall burgundy urn arrangement at the front of the chapel'},
-      {orig:'IMG_7884 (1)',spill:'peppers',type:'video',src:'works/IMG_7884-v2.mp4',poster:'works/IMG_7884-v2-poster.jpg',alt:'Welcome table with a photo board and a burgundy arrangement'}
+      {orig:'IMG_7884 (1)',spill:'amaranthus',type:'video',src:'works/IMG_7884-v2.mp4',poster:'works/IMG_7884-v2-poster.jpg',alt:'Welcome table with a photo board and a burgundy arrangement'}
     ]
   ],
   oriental: [
     [
-      {spill:'hydrangea',type:'photo',src:'works/IMG_7326.jpg',alt:'Yellow orchids and pink hydrangea in a dark vase beside a white folding fan'},
+      {spill:'yellow-orchid',type:'photo',src:'works/IMG_7326.jpg',alt:'Yellow orchids and pink hydrangea in a dark vase beside a white folding fan'},
       {spill:'rose',type:'video',src:'works/IMG_7345.mp4',poster:'works/IMG_7345-poster.jpg',alt:'Pink rose bridal bouquet, filmed up close'},
-      {spill:'rose',type:'video',src:'works/IMG_7324.mp4',poster:'works/IMG_7324-poster.jpg',alt:'Pink and white bellflowers in a pale green vase'}
+      {spill:'hydrangea',type:'video',src:'works/IMG_7324.mp4',poster:'works/IMG_7324-poster.jpg',alt:'Pink and white bellflowers in a pale green vase'}
     ],
     [
       {spill:'rose',type:'photo',src:'works/IMG_7344.jpg',alt:'Pink rose bridal bouquet'},
       {spill:'yellow-orchid',type:'video',src:'works/IMG_7325.mp4',poster:'works/IMG_7325-poster.jpg',alt:'Yellow phalaenopsis orchids over pink hydrangea'},
-      {orig:'photo_6165513128251167473_y',spill:'yellow-orchid',type:'photo',src:'works/oriental-centrepiece.jpg',alt:'Yellow orchids over pink hydrangea in a dark vase on a reception table'}
+      {orig:'photo_6165513128251167473_y',spill:'hydrangea',type:'photo',src:'works/oriental-centrepiece.jpg',alt:'Yellow orchids over pink hydrangea in a dark vase on a reception table'}
     ]
   ],
   festive: [
     [
       {orig:'vq2',spill:'lantern',type:'photo',src:'works/festive-banksia.jpg',alt:'Banksia, Chinese lanterns, kangaroo paw and pitcher plants in a glass vase on a wooden box'},
-      {spill:'pitcher',type:'video',src:'works/IMG_8440.mp4',poster:'works/IMG_8440-poster.jpg',alt:'Close look at pitcher plants hanging from a glass vase'},
+      {spill:'banksia',type:'video',src:'works/IMG_8440.mp4',poster:'works/IMG_8440-poster.jpg',alt:'Close look at pitcher plants hanging from a glass vase'},
       {spill:'pitcher',type:'video',src:'works/IMG_8441.mp4',poster:'works/IMG_8441-poster.jpg',alt:'Pitcher plants and long green leaves around a glass vase'}
     ],
     [
       {orig:'vq',spill:'pumpkin',type:'photo',src:'works/festive-amaryllis.jpg',alt:'Red amaryllis, banksia, Chinese lanterns and mini pumpkins on a wooden box'},
-      {spill:'banksia',type:'video',src:'works/IMG_8400.mp4',poster:'works/IMG_8400-poster.jpg',alt:'Slow look around a red banksia arrangement with orange Chinese lanterns'},
+      {spill:'lantern',type:'video',src:'works/IMG_8400.mp4',poster:'works/IMG_8400-poster.jpg',alt:'Slow look around a red banksia arrangement with orange Chinese lanterns'},
       {spill:'banksia',type:'video',src:'works/IMG_8407.mp4',poster:'works/IMG_8407-poster.jpg',alt:'Red amaryllis and banksia with yellow pincushions, filmed up close'}
     ]
   ],
   veggie: [   // rows: cabbage, rose and anthurium with eggplants, chillies and garlic
     [
-      {spill:'cabbage',type:'photo',src:'works/IMG_8880.jpg',alt:'Purple ornamental cabbage, roses and a pink anthurium in a black ribbed vase, ringed with eggplants, chillies and garlic'},
-      {spill:'carnation',type:'video',src:'works/IMG_8883.mp4',poster:'works/IMG_8883-poster.jpg',alt:'Close-up of pink carnations, hydrangea, anthurium, limes, ginger and shallots'}
+      {orig:'IMG_8880',spill:'vanda',type:'photo',src:'works/IMG_8880-v2.jpg',alt:'Purple ornamental cabbage, roses and a pink anthurium in a black ribbed vase, ringed with eggplants, chillies and garlic'},
+      {spill:'shallot',type:'video',src:'works/IMG_8883.mp4',poster:'works/IMG_8883-poster.jpg',alt:'Close-up of pink carnations, hydrangea, anthurium, limes, ginger and shallots'},
+      {orig:'IMG_8886',spill:'cabbage',type:'video',src:'works/IMG_8886-v2.mp4',poster:'works/IMG_8886-v2-poster.jpg',alt:'Close-up of purple cabbages, peony and anthurium with eggplants and chillies'}
     ]
   ],
   other: [
     [
       {orig:'Gemini_Generated_Image (4)',spill:'allium',type:'photo',src:'works/others-allium.jpg',alt:'Purple alliums, pink gerberas, orange celosia and a pink anthurium in a glass vase'},
       {spill:'celosia',type:'video',src:'works/IMG_7452.mp4',poster:'works/IMG_7452-poster.jpg',alt:'Alliums, pink gerberas and orange celosia with trailing amaranthus on a marble table'},
-      {spill:'allium',type:'video',src:'works/IMG_7533.mp4',poster:'works/IMG_7533-poster.jpg',alt:'Alliums and spider gerberas with yellow billy buttons, up close'}
+      {spill:'gerbera',type:'video',src:'works/IMG_7533.mp4',poster:'works/IMG_7533-poster.jpg',alt:'Alliums and spider gerberas with yellow billy buttons, up close'}
     ],
     [
       {spill:'cabbage',type:'video',src:'works/IMG_7022.mp4',poster:'works/IMG_7022-poster.jpg',alt:'Ornamental cabbage arrangement with pink heather on a white shelf'},
@@ -599,9 +641,9 @@ const WORKS = {   // each inner [ ] is one row = one arrangement; the first pict
       {spill:'cabbage',type:'photo',src:'works/IMG_7120.jpg',alt:'Pink carnations, ornamental cabbage and orange berries'}
     ],
     [
+      {orig:'photo_6179133642072856790_y (1)',spill:'hydrangea-blue',type:'photo',src:'works/others-orchid-hydrangea.jpg',alt:'Green cymbidium orchids, blue hydrangea and pink roses in a glass vase by a brick wall'},
       {spill:'green-orchid',type:'video',src:'works/IMG_8948.mp4',poster:'works/IMG_8948-poster.jpg',alt:'Green cymbidium orchids, blue hydrangea and pink roses in a glass vase, up close'},
-      {spill:'hydrangea-blue',type:'video',src:'works/IMG_8943.mp4',poster:'works/IMG_8943-poster.jpg',alt:'Green orchids, blue hydrangea and pink roses in a glass vase by a brick wall'},
-      {spill:'cabbage',type:'video',src:'works/IMG_8886.mp4',poster:'works/IMG_8886-poster.jpg',alt:'Close-up of purple cabbages, peony and anthurium with eggplants and chillies'}
+      {spill:'hydrangea-blue',type:'video',src:'works/IMG_8943.mp4',poster:'works/IMG_8943-poster.jpg',alt:'Green orchids, blue hydrangea and pink roses in a glass vase by a brick wall'}
     ]
   ]
 };
@@ -704,7 +746,7 @@ document.querySelectorAll('[data-works]').forEach(function(box){ box.innerHTML=(
     banksia:[210,320],lantern:[174,319],pitcher:[155,276],pumpkin:[154,143],
     cabbage:[320,296],carnation:[183,194],celosia:[317,279],gerbera:[231,243],allium:[236,216],
     amaranthus:[126,294],anthurium:[149,228],peony:[131,134],calla:[90,293],peppers:[183,241],cymbidium:[320,250],
-    rose:[185,170],hydrangea:[186,188],gloriosa:[283,320],tulip:[278,320],'peony-pink':[320,301],'yellow-orchid':[320,271],'hydrangea-blue':[288,278],'green-orchid':[320,238]
+    rose:[185,170],hydrangea:[186,188],gloriosa:[283,320],tulip:[278,320],'peony-pink':[320,301],'yellow-orchid':[320,271],'hydrangea-blue':[288,278],'green-orchid':[320,238],shallot:[320,313],vanda:[322,288]
   };
   const layer=document.createElement('div'); layer.className='spill-layer'; layer.setAttribute('aria-hidden','true');
   document.body.appendChild(layer);
@@ -775,6 +817,7 @@ function cards(name,list,pic,txt){
     return '<label class="card"><input type="radio" name="'+name+'" value="'+o.id+'"'+(i===0?' checked':'')+'><span class="face"><span class="pic">'+pic(o)+'</span><span class="txt">'+txt(o)+'</span></span></label>';
   }).join('');
 }
+document.getElementById('ow-prices').innerHTML=SIZES.map(function(s){return '<li>$'+s.price+' <span>'+s.name+'</span></li>';}).join('');
 document.getElementById('size-pills').innerHTML=pills('size',SIZES,function(s){return s.name+'<small>'+s.cm+' · $'+s.price+'</small>';});
 document.getElementById('type-pills').innerHTML=pills('type',ARRANGEMENTS,function(a){return a.name+plus(a);});
 document.getElementById('get-pills').innerHTML=pills('get',GET,function(g){return g.name+plus(g);});
